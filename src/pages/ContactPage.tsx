@@ -61,6 +61,21 @@ export default function ContactPage() {
                 <Icon name="pin" size={22} color={COLORS.orange} /> Visit
               </h2>
               <p style={contentStyles.text}>{SITE_CONFIG.contact.address}</p>
+              <iframe
+                title="FastPercel location in the United States"
+                src="https://maps.google.com/maps?q=United%20States&t=&z=3&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="200"
+                style={{
+                  border: 0,
+                  borderRadius: '0.625rem',
+                  marginTop: '1rem',
+                  display: 'block',
+                }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

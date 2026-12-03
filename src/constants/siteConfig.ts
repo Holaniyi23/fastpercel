@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
     email: '[EMAIL]',
     hrEmail: '[HR_EMAIL]',
     address: '[ADDRESS]',
-    hours: '[HOURS]',
+    hours: '9:00 AM – 5:00 PM',
   },
 
   credentials: {
