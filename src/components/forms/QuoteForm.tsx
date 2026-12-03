@@ -8,6 +8,9 @@ import {
 } from '@/components/common/Fields';
 import { Spinner } from '@/components/common/Spinner';
 import { Icon } from '@/components/common/Icon';
+import { useToast } from '@/components/common/Toast';
+import { CopyButton } from '@/components/common/CopyButton';
+import { Turnstile } from '@/components/common/Turnstile';
 import { formStyles } from '@/styles/components/form.styles';
 import { pricingStyles } from '@/styles/pages/pricing.styles';
 import {
@@ -17,9 +20,10 @@ import {
 } from '@/constants/rateTable';
 import { isValidEmail, isValidZip, isPositiveNumber } from '@/utils/validation';
 import { formatCurrency } from '@/utils/format';
-import { postJson } from '@/services/api';
-import type { QuoteResult } from '@/types';
+import { submitQuote, FormServiceError, type SubmitResult } from '@/services/formService';
 import { COLORS } from '@/theme/tokens';
+
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '';
 
 interface FormState {
   pickupZip: string;
@@ -53,8 +57,11 @@ export function QuoteForm() {
   const [form, setForm] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<QuoteResult | null>(null);
+  const [result, setResult] = useState<(SubmitResult & { estimate: number }) | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [token, setToken] = useState('');
+  const [resetSignal, setResetSignal] = useState(0);
+  const { toast } = useToast();
 
   const update = (key: keyof FormState, value: string | string[]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -86,25 +93,38 @@ export function QuoteForm() {
     e.preventDefault();
     setServerError(null);
     if (!validate()) return;
+    if (!token) {
+      setServerError('Please complete the human verification.');
+      return;
+    }
     setSubmitting(true);
-    const res = await postJson<QuoteResult>('/api/quotes', {
-      pickupZip: form.pickupZip,
-      deliveryZip: form.deliveryZip,
-      weight: Number(form.weight),
-      length: Number(form.length) || 0,
-      width: Number(form.width) || 0,
-      height: Number(form.height) || 0,
-      speed: form.speed,
-      packages: Number(form.packages),
-      addons: form.addons,
-      email: form.email,
-      website: form.website,
-    });
-    setSubmitting(false);
-    if (res.ok) {
-      setResult(res.data);
-    } else {
-      setServerError(res.error);
+    const estimateTotal = estimate?.total ?? 0;
+    try {
+      const res = await submitQuote({
+        type: 'quote',
+        turnstileToken: token,
+        website: form.website,
+        pickupZip: form.pickupZip,
+        deliveryZip: form.deliveryZip,
+        weight: Number(form.weight),
+        length: Number(form.length) || 0,
+        width: Number(form.width) || 0,
+        height: Number(form.height) || 0,
+        speed: form.speed,
+        packages: Number(form.packages),
+        addons: form.addons,
+        estimate: estimateTotal,
+        email: form.email,
+      });
+      setResult({ ...res, estimate: estimateTotal });
+      toast('Quote request received', 'success');
+    } catch (err) {
+      const message = err instanceof FormServiceError ? err.message : 'Something went wrong.';
+      setServerError(message);
+      toast(message, 'error');
+      setResetSignal((s) => s + 1);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -115,7 +135,8 @@ export function QuoteForm() {
           <Icon name="check" size={22} /> Request received
         </h3>
         <p style={{ marginTop: '0.5rem' }}>
-          Your reference is <strong>{result.referenceId}</strong>. Our team will
+          Your reference is <strong>{result.referenceId}</strong>{' '}
+          <CopyButton value={result.referenceId} label="Copy" /> Our team will
           email a real quote to the address you provided.
         </p>
         <p style={{ marginTop: '0.5rem' }}>
@@ -128,6 +149,8 @@ export function QuoteForm() {
             onClick={() => {
               setResult(null);
               setForm(INITIAL);
+              setToken('');
+              setResetSignal((s) => s + 1);
             }}
           >
             Request another quote
@@ -262,6 +285,8 @@ export function QuoteForm() {
         onChange={(e) => update('email', e.target.value)}
       />
 
+      <Turnstile siteKey={TURNSTILE_SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
+
       {serverError && (
         <div style={formStyles.failure} role="alert">
           {serverError}
@@ -269,7 +294,7 @@ export function QuoteForm() {
       )}
 
       <div style={formStyles.actions}>
-        <Button type="submit" variant="primary" disabled={submitting}>
+        <Button type="submit" variant="primary" disabled={submitting || !token}>
           {submitting ? (
             <>
               <Spinner size={18} /> Sending

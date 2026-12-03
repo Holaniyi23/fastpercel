@@ -9,6 +9,15 @@ export const careersStyles: Record<string, CSSProperties> = {
     marginBottom: SPACE.lg,
     alignItems: 'center' as const,
   },
+  bannerImg: {
+    width: '100%',
+    height: '300px',
+    objectFit: 'cover' as const,
+    borderRadius: RADIUS.lg,
+    marginBottom: SPACE.xl,
+    boxShadow: '0 18px 40px rgba(10, 31, 68, 0.16)',
+    display: 'block' as const,
+  },
   searchInput: {
     flex: '1 1 260px',
   },

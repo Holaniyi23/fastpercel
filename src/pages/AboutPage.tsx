@@ -4,6 +4,7 @@ import { Section } from '@/components/common/Section';
 import { Button } from '@/components/common/Button';
 import { SITE_CONFIG } from '@/constants/siteConfig';
 import { contentStyles } from '@/styles/pages/content.styles';
+import { IMAGES } from '@/constants/images';
 
 export default function AboutPage() {
   return (
@@ -16,6 +17,14 @@ export default function AboutPage() {
       />
       <Section background="white">
         <div style={contentStyles.prose}>
+          <img
+            src={IMAGES.team}
+            alt="The FastPercel operations team at work"
+            style={contentStyles.mediaImg}
+            width={1000}
+            height={620}
+            loading="lazy"
+          />
           <p style={contentStyles.proseP}>
             FastPercel delivers parcel, freight, last-mile and fulfillment services
             for businesses that need to move goods with confidence. We pair a

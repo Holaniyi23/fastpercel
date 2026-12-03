@@ -9,9 +9,13 @@ import {
 } from '@/components/common/Fields';
 import { Spinner } from '@/components/common/Spinner';
 import { Icon } from '@/components/common/Icon';
+import { useToast } from '@/components/common/Toast';
+import { Turnstile } from '@/components/common/Turnstile';
 import { formStyles } from '@/styles/components/form.styles';
 import { isValidEmail, isValidPhone } from '@/utils/validation';
-import { postJson } from '@/services/api';
+import { submitContact, FormServiceError } from '@/services/formService';
+
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '';
 
 interface FormState {
   name: string;
@@ -47,6 +51,9 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [token, setToken] = useState('');
+  const [resetSignal, setResetSignal] = useState(0);
+  const { toast } = useToast();
 
   const update = (key: keyof FormState, value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -66,13 +73,32 @@ export function ContactForm() {
     e.preventDefault();
     setServerError(null);
     if (!validate()) return;
+    if (!token) {
+      setServerError('Please complete the human verification.');
+      return;
+    }
     setSubmitting(true);
-    const res = await postJson<{ referenceId: string }>('/api/contact', form);
-    setSubmitting(false);
-    if (res.ok) {
+    try {
+      await submitContact({
+        type: 'contact',
+        turnstileToken: token,
+        website: form.website,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        company: form.company.trim(),
+        interest: form.interest,
+        message: form.message.trim(),
+      });
       setSuccess(true);
-    } else {
-      setServerError(res.error);
+      toast('Message sent', 'success');
+    } catch (err) {
+      const message = err instanceof FormServiceError ? err.message : 'Something went wrong.';
+      setServerError(message);
+      toast(message, 'error');
+      setResetSignal((s) => s + 1);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -91,6 +117,8 @@ export function ContactForm() {
             onClick={() => {
               setSuccess(false);
               setForm(INITIAL);
+              setToken('');
+              setResetSignal((s) => s + 1);
             }}
           >
             Send another message
@@ -161,6 +189,8 @@ export function ContactForm() {
         onChange={(e) => update('message', e.target.value)}
       />
 
+      <Turnstile siteKey={TURNSTILE_SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
+
       {serverError && (
         <div style={formStyles.failure} role="alert">
           {serverError}
@@ -168,7 +198,7 @@ export function ContactForm() {
       )}
 
       <div style={formStyles.actions}>
-        <Button type="submit" variant="primary" disabled={submitting}>
+        <Button type="submit" variant="primary" disabled={submitting || !token}>
           {submitting ? (
             <>
               <Spinner size={18} /> Sending

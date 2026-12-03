@@ -140,6 +140,182 @@ ul {
   border: 0;
 }
 
+/* Buttons: interactive hover / active feedback (inline styles set the colors) */
+.fp-btn {
+  position: relative;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+  will-change: transform;
+}
+
+.fp-btn:hover:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(10, 31, 68, 0.22);
+  filter: brightness(1.06) saturate(1.05);
+  text-decoration: none;
+}
+
+.fp-btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(10, 31, 68, 0.18);
+  filter: brightness(0.98);
+}
+
+.fp-btn:disabled,
+.fp-btn[aria-disabled='true'] {
+  transform: none;
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+.fp-btn--ghost:hover:not(:disabled),
+.fp-btn--small:hover:not(:disabled) {
+  box-shadow: 0 8px 18px rgba(10, 31, 68, 0.16);
+}
+
+/* Scroll-reveal (progressive enhancement; visible by default if no JS) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating back-to-top button */
+.fp-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 140;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: var(--color-orange);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.15s ease;
+}
+
+.fp-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fp-back-to-top:hover {
+  background: var(--color-orange-600);
+}
+
+/* Toast notifications */
+.fp-toast-container {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: min(360px, calc(100vw - 2rem));
+}
+
+.fp-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9375rem;
+  animation: fp-toast-in 0.25s ease;
+}
+
+.fp-toast--success {
+  background: #146c43;
+}
+.fp-toast--error {
+  background: #8f1f1f;
+}
+.fp-toast--info {
+  background: var(--color-navy);
+}
+
+.fp-toast__close {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+}
+
+@keyframes fp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FAQ accordion */
+.fp-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: transparent;
+  border: none;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.fp-accordion__chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fp-accordion__trigger[aria-expanded="true"] .fp-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.fp-accordion__panel {
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+}
+
 @keyframes fp-spin {
   to {
     transform: rotate(360deg);
@@ -158,6 +334,17 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fp-toast {
+    animation: none;
+  }
+  .fp-accordion__panel {
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }

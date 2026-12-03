@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { PRIMARY_NAV } from '@/constants/navigation';
 import { headerStyles } from '@/styles/components/header.styles';
-import { COLORS, SPACE } from '@/theme/tokens';
-import { Button } from './Button';
 import { Icon } from './Icon';
 import { Wordmark } from './Wordmark';
 
@@ -34,9 +32,6 @@ export function Header() {
         </nav>
 
         <div style={headerStyles.actions}>
-          <Button to="/pricing" variant="primary" className="desktop-quote">
-            Get a Quote
-          </Button>
           <button
             type="button"
             style={{ ...headerStyles.menuButton, display: 'none' }}
@@ -67,17 +62,11 @@ export function Header() {
             {link.label}
           </NavLink>
         ))}
-        <div style={{ marginTop: SPACE.sm }}>
-          <Button to="/pricing" variant="primary" block onClick={close}>
-            Get a Quote
-          </Button>
-        </div>
       </div>
 
       <style>{`
         @media (max-width: 1023px) {
           .mobile-menu-button { display: inline-flex !important; }
-          .desktop-quote { display: none !important; }
           header nav { display: none !important; }
         }
       `}</style>

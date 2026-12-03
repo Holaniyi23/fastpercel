@@ -6,6 +6,7 @@ import { Icon } from '@/components/common/Icon';
 import { SITE_CONFIG } from '@/constants/siteConfig';
 import { contentStyles } from '@/styles/pages/content.styles';
 import { COLORS } from '@/theme/tokens';
+import { IMAGES } from '@/constants/images';
 
 export default function ContactPage() {
   return (
@@ -30,6 +31,14 @@ export default function ContactPage() {
           </div>
 
           <div style={{ display: 'grid', gap: '1.5rem' }}>
+            <img
+              src={IMAGES.contact}
+              alt="Parcels ready for shipment at the FastPercel facility"
+              style={{ ...contentStyles.mediaImg, height: '200px', marginBottom: 0 }}
+              width={800}
+              height={600}
+              loading="lazy"
+            />
             <div style={contentStyles.card}>
               <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Icon name="phone" size={22} color={COLORS.orange} /> Call us

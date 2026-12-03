@@ -7,7 +7,6 @@ export const PRIMARY_NAV: NavLink[] = [
   { label: 'Services', to: '/services' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Track', to: '/track' },
   { label: 'Industries', to: '/industries' },
   { label: 'About', to: '/about' },
   { label: 'Careers', to: '/careers' },
@@ -36,7 +35,6 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: 'Support',
     links: [
-      { label: 'Track a Package', to: '/track' },
       { label: 'Pricing & Quotes', to: '/pricing' },
       { label: 'FAQ', to: '/faq' },
       { label: 'Shipping Policy', to: '/shipping-policy' },

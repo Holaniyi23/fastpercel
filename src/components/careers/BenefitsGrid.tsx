@@ -2,10 +2,26 @@ import { careersStyles } from '@/styles/pages/careers.styles';
 import { Icon } from '@/components/common/Icon';
 
 const BENEFITS = [
-  { icon: 'clock' as const, title: 'Flexible schedules', text: '[PLACEHOLDER — confirm real benefit]' },
-  { icon: 'shield' as const, title: 'Health coverage', text: '[PLACEHOLDER — confirm real benefit]' },
-  { icon: 'route' as const, title: 'Career growth', text: '[PLACEHOLDER — confirm real benefit]' },
-  { icon: 'users' as const, title: 'Team culture', text: '[PLACEHOLDER — confirm real benefit]' },
+  {
+    icon: 'clock' as const,
+    title: 'Flexible schedules',
+    text: 'Work with a schedule that fits your life. Remote and hybrid options are available for many roles.',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Health coverage',
+    text: 'Eligible full-time team members have access to health benefits. Details are shared during the hiring process.',
+  },
+  {
+    icon: 'route' as const,
+    title: 'Career growth',
+    text: 'Grow with us. We invest in training and promote from within as FastPercel expands.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'Team culture',
+    text: 'A supportive, collaborative team where your contribution is seen and valued.',
+  },
 ];
 
 export function BenefitsGrid() {

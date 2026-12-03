@@ -21,8 +21,8 @@ export default function NotFoundPage() {
             <Button to="/" variant="primary">
               Back to home
             </Button>
-            <Button to="/track" variant="secondary">
-              Track a package
+            <Button to="/services" variant="secondary">
+              Our services
             </Button>
           </div>
         </div>

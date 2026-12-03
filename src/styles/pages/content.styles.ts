@@ -81,4 +81,13 @@ export const contentStyles: Record<string, CSSProperties> = {
     color: '#7a5a12',
     fontSize: '0.9375rem',
   },
+  mediaImg: {
+    width: '100%',
+    height: '360px',
+    objectFit: 'cover' as const,
+    borderRadius: RADIUS.lg,
+    marginBottom: SPACE.xl,
+    boxShadow: '0 18px 40px rgba(10, 31, 68, 0.16)',
+    display: 'block' as const,
+  },
 };

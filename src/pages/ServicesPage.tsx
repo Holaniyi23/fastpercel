@@ -4,6 +4,7 @@ import { Section } from '@/components/common/Section';
 import { Button } from '@/components/common/Button';
 import { Icon, type IconName } from '@/components/common/Icon';
 import { contentStyles } from '@/styles/pages/content.styles';
+import { IMAGES } from '@/constants/images';
 
 const SERVICES: { icon: IconName; title: string; text: string; points: string[] }[] = [
   {
@@ -42,6 +43,14 @@ export default function ServicesPage() {
         subtitle="Parcel, freight, last-mile and fulfillment — one logistics partner with full visibility."
       />
       <Section background="gray">
+        <img
+          src={IMAGES.shipment}
+          alt="Warehouse shelves stocked with parcels ready to ship"
+          style={contentStyles.mediaImg}
+          width={900}
+          height={600}
+          loading="lazy"
+        />
         <div style={contentStyles.grid2}>
           {SERVICES.map((s) => (
             <div key={s.title} style={contentStyles.card}>

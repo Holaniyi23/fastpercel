@@ -30,11 +30,6 @@ export const SEO: Record<string, SeoMeta> = {
       'Get an illustrative shipping estimate instantly and a real quote from our team.',
     path: '/pricing',
   },
-  '/track': {
-    title: 'Track a Package | FastPercel',
-    description: 'Enter up to 10 tracking numbers to see status and delivery progress.',
-    path: '/track',
-  },
   '/industries': {
     title: 'Industries | FastPercel',
     description: 'Logistics solutions for ecommerce, healthcare, manufacturing and more.',

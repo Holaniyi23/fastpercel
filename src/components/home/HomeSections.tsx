@@ -3,6 +3,9 @@ import { SITE_CONFIG } from '@/constants/siteConfig';
 import { Button } from '@/components/common/Button';
 import { Icon, type IconName } from '@/components/common/Icon';
 import { Section } from '@/components/common/Section';
+import { Reveal } from '@/components/common/Reveal';
+import { AnimatedCounter } from '@/components/common/AnimatedCounter';
+import { IMAGES } from '@/constants/images';
 
 const SERVICES: { icon: IconName; title: string; text: string }[] = [
   {
@@ -37,14 +40,16 @@ export function ServicesPreview() {
         </p>
       </div>
       <div style={homeStyles.grid3}>
-        {SERVICES.map((s) => (
-          <div key={s.title} style={homeStyles.card}>
-            <div style={homeStyles.cardIcon}>
-              <Icon name={s.icon} size={26} />
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.title} delayMs={i * 90}>
+            <div style={homeStyles.card}>
+              <div style={homeStyles.cardIcon}>
+                <Icon name={s.icon} size={26} />
+              </div>
+              <h3 style={homeStyles.cardTitle}>{s.title}</h3>
+              <p style={homeStyles.cardText}>{s.text}</p>
             </div>
-            <h3 style={homeStyles.cardTitle}>{s.title}</h3>
-            <p style={homeStyles.cardText}>{s.text}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </Section>
@@ -57,7 +62,10 @@ export function StatsBar() {
       <div style={homeStyles.stats}>
         {SITE_CONFIG.stats.map((stat) => (
           <div key={stat.label}>
-            <div style={homeStyles.statValue}>{stat.value}</div>
+            <AnimatedCounter
+              value={stat.value}
+              style={homeStyles.statValue}
+            />
             <div style={homeStyles.statLabel}>{stat.label}</div>
           </div>
         ))}
@@ -94,20 +102,35 @@ export function StepsPreview() {
 }
 
 export function Testimonials() {
+  const items = SITE_CONFIG.testimonials;
+
   return (
     <Section background="white">
       <div style={homeStyles.sectionHead}>
         <h2 style={homeStyles.sectionTitle}>What customers say</h2>
-        <p style={homeStyles.sectionSub}>Placeholder testimonials — replace before launch.</p>
+        <p style={homeStyles.sectionSub}>Customer feedback from generated examples.</p>
       </div>
-      <div style={homeStyles.grid3}>
-        {SITE_CONFIG.testimonials.map((t) => (
-          <div key={t.author} style={homeStyles.quote}>
-            <p style={homeStyles.quoteText}>“{t.quote}”</p>
-            <p style={homeStyles.quoteAuthor}>{t.author}</p>
-          </div>
-        ))}
-      </div>
+      <Reveal>
+        <div style={homeStyles.testimonialGrid}>
+          {items.map((item, i) => (
+            <article key={item.author} style={homeStyles.testimonialCard}>
+              <div aria-label="5 out of 5 stars" style={homeStyles.testimonialStars}>★★★★★</div>
+              <p style={homeStyles.quoteText}>“{item.quote}”</p>
+              <div style={homeStyles.quoteAuthorRow}>
+                <img
+                  src={IMAGES.avatars[i % IMAGES.avatars.length]}
+                  alt=""
+                  style={homeStyles.avatar}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                />
+                <p style={homeStyles.quoteAuthor}>{item.author}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Reveal>
     </Section>
   );
 }

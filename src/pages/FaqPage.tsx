@@ -1,7 +1,7 @@
 import { Seo } from '@/components/common/Seo';
 import { PageHero } from '@/components/common/PageHero';
 import { Section } from '@/components/common/Section';
-import { contentStyles } from '@/styles/pages/content.styles';
+import { FaqAccordion } from '@/components/faq/FaqAccordion';
 
 interface Faq {
   q: string;
@@ -56,12 +56,7 @@ export default function FaqPage() {
       />
       <Section background="white">
         <div style={{ maxWidth: '760px' }}>
-          {FAQS.map((item) => (
-            <div key={item.q} style={contentStyles.faqItem}>
-              <h2 style={contentStyles.faqQ}>{item.q}</h2>
-              <p style={contentStyles.text}>{item.a}</p>
-            </div>
-          ))}
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
     </>

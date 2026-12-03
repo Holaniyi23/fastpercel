@@ -2,6 +2,7 @@ import { homeStyles } from '@/styles/pages/home.styles';
 import { COLORS } from '@/theme/tokens';
 import { Button } from '@/components/common/Button';
 import { Icon } from '@/components/common/Icon';
+import { IMAGES } from '@/constants/images';
 
 /** Decorative route-path motif (no stock imagery). */
 function RouteMotif() {
@@ -52,25 +53,27 @@ export function Hero() {
             <Button to="/pricing" variant="primary">
               Get a Quote
             </Button>
-            <Button to="/track" variant="secondary">
-              Track a Package
+            <Button to="/services" variant="secondary">
+              Our Services
             </Button>
           </div>
         </div>
         <div style={homeStyles.heroArt}>
-          <RouteMotif />
-          <div
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 0,
-              display: 'flex',
-              gap: '0.75rem',
-              color: COLORS.white,
-            }}
-          >
-            <Icon name="truck" size={40} />
-            <Icon name="box" size={40} />
+          <div style={homeStyles.heroImgWrap}>
+            <img
+              src={IMAGES.hero}
+              alt="FastPercel delivery truck on the road"
+              style={homeStyles.heroImg}
+              width={900}
+              height={760}
+            />
+            <div style={homeStyles.heroBadge}>
+              <Icon name="truck" size={18} />
+              On-time, every time
+            </div>
+          </div>
+          <div style={{ position: 'absolute', right: 0, top: -16, opacity: 0.9 }}>
+            <RouteMotif />
           </div>
         </div>
       </div>

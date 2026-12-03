@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { COLORS, RADIUS, SPACE } from '@/theme/tokens';
+import { COLORS, SPACE } from '@/theme/tokens';
 
 export const headerStyles: Record<string, CSSProperties> = {
   header: {

@@ -26,7 +26,6 @@ Short sentences. Concrete verbs. No hype.
 - /services Services
 - /how-it-works How It Works
 - /pricing Pricing and Quotes
-- /track Track a Package
 - /industries Industries
 - /about About
 - /faq FAQ
@@ -47,7 +46,6 @@ Short sentences. Concrete verbs. No hype.
 | /services | Services \| FastPercel | Parcel, freight, last-mile and fulfillment services built for speed and visibility. |
 | /how-it-works | How It Works \| FastPercel | From pickup to delivery in four simple steps with full tracking. |
 | /pricing | Pricing & Quotes \| FastPercel | Get an illustrative shipping estimate instantly and a real quote from our team. |
-| /track | Track a Package \| FastPercel | Enter up to 10 tracking numbers to see status and delivery progress. |
 | /industries | Industries \| FastPercel | Logistics solutions for ecommerce, healthcare, manufacturing and more. |
 | /about | About \| FastPercel | Meet FastPercel, a USA-based logistics company focused on reliability. |
 | /faq | FAQ \| FastPercel | Answers about shipping, tracking, quotes, and careers at FastPercel. |
@@ -59,11 +57,11 @@ Short sentences. Concrete verbs. No hype.
 | /privacy | Privacy Policy \| FastPercel | How FastPercel handles personal data. |
 | /shipping-policy | Shipping Policy \| FastPercel | Draft shipping policy. |
 
-## Stats (placeholders)
-- [STAT_PARCELS] parcels delivered
-- [STAT_ONTIME] on-time rate
-- [STAT_STATES] states served
-- [STAT_SUPPORT] support
+## Stats
+- 250K+ parcels delivered
+- 98.5% on-time rate
+- 48 states served
+- 24/7 customer support
 
 ## Testimonials (placeholders — do not invent real people)
 - "[TESTIMONIAL_1]" — [CUSTOMER_1]

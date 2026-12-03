@@ -33,10 +33,11 @@ const CONTENT: Record<
     body: [
       { p: 'This Privacy Policy is a draft and require review by legal counsel before publishing.' },
       { h: 'Information we collect', p: 'We collect the information you submit through our contact, quote and application forms, such as your name, email, phone number and, for applications, your resume and cover letter.' },
+      { h: 'How we process information', p: 'Applicant and form data is processed through Google Workspace services: form submissions are stored in Google Sheets, resumes are stored in a private Google Drive folder, and notifications are sent through Gmail. These providers process data on our behalf under their own terms.' },
       { h: 'How we use information', p: 'We use submitted information to respond to inquiries, provide quotes, and manage recruiting. We do not collect Social Security numbers, date of birth, photos, marital status, gender, race or other protected or sensitive data through our forms.' },
-      { h: 'Data retention', p: 'Application data is retained only as long as needed for recruiting purposes and then deleted or anonymized, in line with applicable law. Contact and quote data is retained for as long as needed to serve the request.' },
+      { h: 'Data retention', p: 'Application data is retained only as long as needed for recruiting purposes and then deleted or anonymized, in line with applicable law. Contact and quote data is retained for as long as needed to serve the request. Resumes are stored in a private Drive folder and removed when no longer needed.' },
       { h: 'Cookies', p: 'We use essential cookies to keep the site working. Any analytics are privacy-friendly and optional.' },
-      { h: 'Your choices', p: `You may request access to or deletion of your data by contacting ${SITE_CONFIG.contact.email}.` },
+      { h: 'Your choices', p: `You may request access to or deletion of your data by contacting ${SITE_CONFIG.contact.hrEmail}.` },
     ],
   },
   shipping: {
