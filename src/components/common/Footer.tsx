@@ -41,6 +41,15 @@ export function Footer() {
               >
                 <Icon name="mail" size={18} color={COLORS.gray300} />
               </a>
+              <a
+                href={SITE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ ...footerStyles.link, display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+                aria-label="FastPercel on Instagram"
+              >
+                <Icon name="instagram" size={18} color={COLORS.gray300} />
+              </a>
             </div>
           </div>
 

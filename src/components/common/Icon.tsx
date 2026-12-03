@@ -21,7 +21,8 @@ export type IconName =
   | 'alert'
   | 'chevron-down'
   | 'globe'
-  | 'users';
+  | 'users'
+  | 'instagram';
 
 const PATHS: Record<IconName, string> = {
   truck:
@@ -48,6 +49,8 @@ const PATHS: Record<IconName, string> = {
   globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
   users:
     'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M16 15c3 0 6 2 6 5',
+  instagram:
+    'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
 };
 
 interface IconProps {

@@ -365,7 +365,13 @@ function saveResume(resume, referenceId) {
   var bytes = Utilities.base64Decode(resume.base64);
   var blob = Utilities.newBlob(bytes, mime, referenceId + '-' + Utilities.getUuid().slice(0, 8) + '.' + ext);
   var file = folder.createFile(blob);
-  file.setSharing(DriveApp.Access.PRIVATE);
+  // The folder is already private; setSharing can throw on restricted/Workspace
+  // Drive accounts, so treat it as best-effort and never block the save.
+  try {
+    file.setSharing(DriveApp.Access.PRIVATE);
+  } catch (shareErr) {
+    // ignore — file inherits the folder's private access
+  }
   return file.getUrl();
 }
 

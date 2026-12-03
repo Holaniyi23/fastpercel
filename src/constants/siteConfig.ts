@@ -60,6 +60,7 @@ export const SITE_CONFIG = {
   ],
 
   social: {
+    instagram: 'https://www.instagram.com/fastpercelcompany/',
     linkedin: '[LINKEDIN_URL]',
     twitter: '[TWITTER_URL]',
     facebook: '[FACEBOOK_URL]',

@@ -58,9 +58,22 @@ export default function ContactPage() {
             </div>
             <div style={contentStyles.card}>
               <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Icon name="instagram" size={22} color={COLORS.orange} /> Follow us
+              </h2>
+              <a
+                href={SITE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ ...contentStyles.text, display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+              >
+                <Icon name="instagram" size={18} color={COLORS.orange} />
+                @fastpercelcompany
+              </a>
+            </div>
+            <div style={contentStyles.card}>
+              <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Icon name="pin" size={22} color={COLORS.orange} /> Visit
               </h2>
-              <p style={contentStyles.text}>{SITE_CONFIG.contact.address}</p>
               <iframe
                 title="FastPercel location in the United States"
                 src="https://maps.google.com/maps?q=United%20States&t=&z=3&ie=UTF8&iwloc=&output=embed"
@@ -69,7 +82,7 @@ export default function ContactPage() {
                 style={{
                   border: 0,
                   borderRadius: '0.625rem',
-                  marginTop: '1rem',
+                  marginTop: '0.5rem',
                   display: 'block',
                 }}
                 loading="lazy"
