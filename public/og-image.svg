@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0a1f44"/>
+  <g transform="translate(80 250)">
+    <path d="M0 20h150l-34 46H0z" fill="#ff6a00"/>
+    <path d="M0 84h110l-34 46H0z" fill="#ffffff"/>
+  </g>
+  <text x="80" y="200" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#ffffff">FastPercel</text>
+  <text x="80" y="470" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#c9d4e8">Parcel · Freight · Last-Mile · Fulfillment</text>
+  <text x="80" y="540" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ff6a00">Fast. Reliable. Transparent.</text>
+</svg>

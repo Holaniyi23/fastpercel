@@ -1,0 +1,171 @@
+import type { CSSProperties } from 'react';
+import { COLORS, RADIUS, SPACE } from '@/theme/tokens';
+
+export const homeStyles: Record<string, CSSProperties> = {
+  hero: {
+    background: COLORS.navy,
+    color: COLORS.white,
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  heroInner: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: `${SPACE.xxl} 1.25rem`,
+    display: 'grid',
+    gridTemplateColumns: '1.1fr 0.9fr',
+    gap: SPACE.xl,
+    alignItems: 'center',
+  },
+  heroTitle: {
+    color: COLORS.white,
+    fontSize: '3.25rem',
+    lineHeight: 1.05,
+  },
+  heroAccent: {
+    color: COLORS.orange,
+  },
+  heroText: {
+    color: COLORS.gray300,
+    fontSize: '1.1875rem',
+    marginTop: SPACE.lg,
+    maxWidth: '520px',
+  },
+  heroActions: {
+    display: 'flex',
+    gap: SPACE.md,
+    marginTop: SPACE.xl,
+    flexWrap: 'wrap' as const,
+  },
+  heroArt: {
+    position: 'relative',
+    minHeight: '280px',
+  },
+  grid3: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+    gap: SPACE.lg,
+  },
+  card: {
+    background: COLORS.white,
+    border: `1px solid ${COLORS.gray200}`,
+    borderRadius: RADIUS.lg,
+    padding: SPACE.lg,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: SPACE.sm,
+  },
+  cardIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: RADIUS.md,
+    background: COLORS.gray50,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: COLORS.orange,
+  },
+  cardTitle: {
+    fontSize: '1.1875rem',
+    color: COLORS.navy,
+  },
+  cardText: {
+    color: COLORS.gray700,
+    fontSize: '0.9375rem',
+  },
+  sectionHead: {
+    textAlign: 'center' as const,
+    maxWidth: '640px',
+    margin: '0 auto',
+    marginBottom: SPACE.xl,
+  },
+  sectionTitle: {
+    fontSize: '2.25rem',
+    color: COLORS.navy,
+  },
+  sectionSub: {
+    color: COLORS.gray500,
+    marginTop: SPACE.sm,
+    fontSize: '1.0625rem',
+  },
+  stats: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+    gap: SPACE.lg,
+    textAlign: 'center' as const,
+  },
+  statValue: {
+    fontSize: '2.5rem',
+    fontWeight: 800,
+    color: COLORS.orange,
+  },
+  statLabel: {
+    color: COLORS.gray700,
+    fontSize: '0.9375rem',
+  },
+  steps: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+    gap: SPACE.lg,
+  },
+  step: {
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: SPACE.sm,
+    padding: SPACE.lg,
+    borderRadius: RADIUS.lg,
+    background: COLORS.gray50,
+  },
+  stepNum: {
+    width: 40,
+    height: 40,
+    borderRadius: RADIUS.pill,
+    background: COLORS.navy,
+    color: COLORS.white,
+    fontWeight: 800,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quote: {
+    background: COLORS.white,
+    border: `1px solid ${COLORS.gray200}`,
+    borderRadius: RADIUS.lg,
+    padding: SPACE.lg,
+  },
+  quoteText: {
+    color: COLORS.navy,
+    fontSize: '1.0625rem',
+    fontStyle: 'italic',
+  },
+  quoteAuthor: {
+    color: COLORS.gray500,
+    marginTop: SPACE.sm,
+    fontWeight: 600,
+    fontSize: '0.9375rem',
+  },
+  cta: {
+    background: COLORS.orange,
+    color: COLORS.white,
+    borderRadius: RADIUS.lg,
+    padding: `${SPACE.xl} ${SPACE.lg}`,
+    textAlign: 'center' as const,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    alignItems: 'center',
+    gap: SPACE.md,
+  },
+  ctaTitle: {
+    color: COLORS.white,
+    fontSize: '2rem',
+  },
+  routeLine: {
+    position: 'absolute' as const,
+    inset: 0,
+    pointerEvents: 'none' as const,
+    opacity: 0.5,
+  },
+  responsiveHide: {
+    display: 'block',
+  },
+};

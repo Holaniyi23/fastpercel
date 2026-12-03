@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+server/dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Server runtime data (never commit uploads or the database)
+server/uploads/
+server/data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# Test coverage
+coverage/

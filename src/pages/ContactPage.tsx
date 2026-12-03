@@ -1,0 +1,57 @@
+import { Seo } from '@/components/common/Seo';
+import { PageHero } from '@/components/common/PageHero';
+import { Section } from '@/components/common/Section';
+import { ContactForm } from '@/components/forms/ContactForm';
+import { Icon } from '@/components/common/Icon';
+import { SITE_CONFIG } from '@/constants/siteConfig';
+import { contentStyles } from '@/styles/pages/content.styles';
+import { COLORS } from '@/theme/tokens';
+
+export default function ContactPage() {
+  return (
+    <>
+      <Seo path="/contact" />
+      <PageHero
+        badge="Contact"
+        title="Talk to the FastPercel team."
+        subtitle="Questions about a shipment, a quote, or a partnership? Send us a message."
+      />
+      <Section background="gray">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '2.5rem',
+            alignItems: 'start' as const,
+          }}
+        >
+          <div style={contentStyles.card}>
+            <ContactForm />
+          </div>
+
+          <div style={{ display: 'grid', gap: '1.5rem' }}>
+            <div style={contentStyles.card}>
+              <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Icon name="phone" size={22} color={COLORS.orange} /> Call us
+              </h2>
+              <p style={contentStyles.text}>{SITE_CONFIG.contact.phone}</p>
+              <p style={contentStyles.text}>Hours: {SITE_CONFIG.contact.hours}</p>
+            </div>
+            <div style={contentStyles.card}>
+              <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Icon name="mail" size={22} color={COLORS.orange} /> Email
+              </h2>
+              <p style={contentStyles.text}>{SITE_CONFIG.contact.email}</p>
+            </div>
+            <div style={contentStyles.card}>
+              <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Icon name="pin" size={22} color={COLORS.orange} /> Visit
+              </h2>
+              <p style={contentStyles.text}>{SITE_CONFIG.contact.address}</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

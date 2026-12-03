@@ -1,0 +1,167 @@
+import type { CSSProperties } from 'react';
+import { COLORS, RADIUS, SPACE } from '@/theme/tokens';
+
+export const careersStyles: Record<string, CSSProperties> = {
+  searchBar: {
+    display: 'flex',
+    gap: SPACE.md,
+    flexWrap: 'wrap' as const,
+    marginBottom: SPACE.lg,
+    alignItems: 'center' as const,
+  },
+  searchInput: {
+    flex: '1 1 260px',
+  },
+  count: {
+    color: COLORS.gray500,
+    fontSize: '0.9375rem',
+    marginBottom: SPACE.md,
+  },
+  list: {
+    display: 'grid',
+    gap: SPACE.lg,
+  },
+  card: {
+    background: COLORS.white,
+    border: `1px solid ${COLORS.gray200}`,
+    borderRadius: RADIUS.lg,
+    padding: SPACE.lg,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: SPACE.sm,
+  },
+  cardHead: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: SPACE.md,
+    flexWrap: 'wrap' as const,
+    alignItems: 'flex-start' as const,
+  },
+  title: {
+    fontSize: '1.25rem',
+    color: COLORS.navy,
+  },
+  meta: {
+    display: 'flex',
+    gap: SPACE.md,
+    flexWrap: 'wrap' as const,
+    color: COLORS.gray500,
+    fontSize: '0.875rem',
+  },
+  summary: {
+    color: COLORS.gray700,
+    fontSize: '0.9375rem',
+  },
+  actions: {
+    display: 'flex',
+    gap: SPACE.sm,
+    marginTop: SPACE.xs,
+    flexWrap: 'wrap' as const,
+  },
+  benefits: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: SPACE.lg,
+  },
+  benefit: {
+    background: COLORS.gray50,
+    borderRadius: RADIUS.lg,
+    padding: SPACE.lg,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: SPACE.xs,
+  },
+  process: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+    gap: SPACE.lg,
+  },
+  processStep: {
+    textAlign: 'center' as const,
+    padding: SPACE.lg,
+  },
+  processNum: {
+    width: 44,
+    height: 44,
+    borderRadius: 999,
+    background: COLORS.orange,
+    color: COLORS.white,
+    fontWeight: 800,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: '0 auto 0.75rem',
+  },
+  notice: {
+    borderRadius: RADIUS.md,
+    padding: SPACE.md,
+    fontSize: '0.9375rem',
+  },
+  eeo: {
+    background: COLORS.gray50,
+    border: `1px solid ${COLORS.gray200}`,
+    color: COLORS.gray700,
+  },
+  scam: {
+    background: '#fff7e6',
+    border: `1px solid ${COLORS.warning}`,
+    color: '#7a5a12',
+  },
+  detailLayout: {
+    display: 'grid',
+    gridTemplateColumns: '1.4fr 0.6fr',
+    gap: SPACE.xl,
+    alignItems: 'start' as const,
+  },
+  stickyApply: {
+    position: 'sticky' as const,
+    top: '90px',
+    background: COLORS.white,
+    border: `1px solid ${COLORS.gray200}`,
+    borderRadius: RADIUS.lg,
+    padding: SPACE.lg,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: SPACE.md,
+  },
+  empty: {
+    textAlign: 'center' as const,
+    color: COLORS.gray500,
+    padding: SPACE.xl,
+  },
+  progress: {
+    display: 'flex',
+    gap: SPACE.sm,
+    marginBottom: SPACE.xl,
+    flexWrap: 'wrap' as const,
+  },
+  progressStep: {
+    flex: '1 1 120px',
+    padding: `${SPACE.sm} ${SPACE.md}`,
+    borderRadius: RADIUS.md,
+    background: COLORS.gray100,
+    color: COLORS.gray500,
+    fontWeight: 700,
+    fontSize: '0.875rem',
+    textAlign: 'center' as const,
+  },
+  progressActive: {
+    background: COLORS.navy,
+    color: COLORS.white,
+  },
+  progressDone: {
+    background: COLORS.orange,
+    color: COLORS.white,
+  },
+  reviewRow: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: SPACE.md,
+    padding: `${SPACE.sm} 0`,
+    borderBottom: `1px solid ${COLORS.gray200}`,
+    fontSize: '0.9375rem',
+  },
+  reviewLabel: {
+    color: COLORS.gray500,
+  },
+};
