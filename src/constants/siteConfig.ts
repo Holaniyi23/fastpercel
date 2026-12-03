@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   url: 'https://www.fastpercel.com',
 
   contact: {
-    phone: '[PHONE]',
+    phone: '+1 327-208-2592',
     email: '[EMAIL]',
     hrEmail: '[HR_EMAIL]',
     address: '[ADDRESS]',
@@ -56,62 +56,6 @@ export const SITE_CONFIG = {
     {
       quote: 'We ship sensitive products across several states, and FastPercel has been consistent every step of the way.',
       author: 'Daniel Hernandez',
-    },
-    {
-      quote: 'The live tracking helped our support team answer customer questions before they even had to ask.',
-      author: 'Ava Robinson',
-    },
-    {
-      quote: 'FastPercel understood our delivery windows and helped us build a shipping plan that actually works.',
-      author: 'William Davis',
-    },
-    {
-      quote: 'Our small business has grown, but we never worry about our parcels falling behind. The service scales with us.',
-      author: 'Isabella Clark',
-    },
-    {
-      quote: 'Their drivers were professional, the packaging stayed secure, and proof of delivery arrived immediately.',
-      author: 'Benjamin Walker',
-    },
-    {
-      quote: 'We consolidated multiple carriers into one partner and gained a much clearer view of our logistics.',
-      author: 'Mia Anderson',
-    },
-    {
-      quote: 'The pricing was easy to understand, and there were no surprises at pickup or delivery.',
-      author: 'Henry Lewis',
-    },
-    {
-      quote: 'FastPercel helped us serve customers in rural areas with the same level of care as major cities.',
-      author: 'Charlotte Moore',
-    },
-    {
-      quote: 'Customer support was quick to respond and gave us a real person to work with, not a complicated process.',
-      author: 'Alexander Hall',
-    },
-    {
-      quote: 'Our returns are faster and easier now because the tracking and delivery process is so well organized.',
-      author: 'Harper Allen',
-    },
-    {
-      quote: 'The freight team communicated delays early and helped us adjust before they became a problem.',
-      author: 'Ethan Young',
-    },
-    {
-      quote: 'We rely on FastPercel for repeat shipments, and their consistency has made planning much simpler.',
-      author: 'Amelia King',
-    },
-    {
-      quote: 'Their fulfillment process helped us reduce packing mistakes and ship more accurately.',
-      author: 'Lucas Wright',
-    },
-    {
-      quote: 'FastPercel made a complicated multi-stop route feel manageable from beginning to end.',
-      author: 'Evelyn Scott',
-    },
-    {
-      quote: 'The combination of speed, service, and clear updates has made them a trusted part of our operations.',
-      author: 'Jackson Green',
     },
   ],
 

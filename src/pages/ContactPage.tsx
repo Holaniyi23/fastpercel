@@ -43,7 +43,11 @@ export default function ContactPage() {
               <h2 style={{ ...contentStyles.cardTitle, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Icon name="phone" size={22} color={COLORS.orange} /> Call us
               </h2>
-              <p style={contentStyles.text}>{SITE_CONFIG.contact.phone}</p>
+              <p style={contentStyles.text}>
+                <a href={`tel:${SITE_CONFIG.contact.phone}`}>
+                  {SITE_CONFIG.contact.phone}
+                </a>
+              </p>
               <p style={contentStyles.text}>Hours: {SITE_CONFIG.contact.hours}</p>
             </div>
             <div style={contentStyles.card}>
