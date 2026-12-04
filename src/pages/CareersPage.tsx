@@ -39,7 +39,7 @@ export default function CareersPage() {
         subtitle="Join a fast-growing, USA-based logistics company where reliability and transparency matter."
       >
         <div style={{ marginTop: '1.5rem' }}>
-          <Button to="#open-roles" variant="primary">
+          <Button href="#open-roles" variant="primary">
             See open roles
           </Button>
         </div>

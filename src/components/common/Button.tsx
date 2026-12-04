@@ -32,12 +32,13 @@ interface ButtonAsButton
   extends CommonProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   to?: undefined;
+  href?: undefined;
 }
 
 interface ButtonAsLink extends CommonProps {
-  to: string;
-  href?: undefined;
-  onClick?: () => void;
+  to?: string;
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
@@ -46,21 +47,40 @@ export function Button(props: ButtonProps) {
   const { children, variant = 'primary', block, small, className } = props;
   const cls = [variantClass(variant, small), className].filter(Boolean).join(' ');
 
-  if ('to' in props && props.to) {
+  const allProps = props as unknown as Record<string, unknown>;
+  const to = allProps.to;
+  const href = allProps.href;
+  const onClick = allProps.onClick;
+
+  if (href) {
     return (
-      <Link
-        to={props.to}
+      <a
+        href={href as string}
         className={cls}
         style={resolveStyle(variant, block, small)}
-        onClick={props.onClick}
+        onClick={onClick as (e: React.MouseEvent<HTMLAnchorElement>) => void}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  if (to) {
+    return (
+      <Link
+        to={to as string}
+        className={cls}
+        style={resolveStyle(variant, block, small)}
+        onClick={onClick as () => void}
       >
         {children}
       </Link>
     );
   }
 
-  const rest = { ...(props as ButtonAsButton) } as Record<string, unknown>;
+  const rest = { ...allProps };
   delete rest.to;
+  delete rest.href;
   delete rest.variant;
   delete rest.block;
   delete rest.small;
@@ -72,7 +92,7 @@ export function Button(props: ButtonProps) {
       className={cls}
       style={{
         ...resolveStyle(variant, block, small),
-        ...(rest.disabled ? buttonStyles.disabled : {}),
+        ...((rest.disabled as boolean | undefined) ? buttonStyles.disabled : {}),
       }}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
