@@ -16,5 +16,9 @@ export const IMAGES = {
   avatars: [
     img('photo-1500648767791-00dcc994a43e', 120, 120),
     img('photo-1494790108377-be9c29b29330', 120, 120),
+    img('photo-1507003211169-0a1dd7228f2d', 120, 120),
+    img('photo-1534528741775-53994a69daeb', 120, 120),
+    img('photo-1506794778202-cad84cf45f1d', 120, 120),
+    img('photo-1544005313-94ddf0286df2', 120, 120),
   ],
 } as const;

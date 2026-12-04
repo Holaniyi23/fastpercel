@@ -105,6 +105,39 @@ vercel.json               # SPA rewrite only
 3. Add env vars `VITE_APPS_SCRIPT_URL` and `VITE_TURNSTILE_SITE_KEY`.
 4. `vercel.json` provides the SPA rewrite so client routes work on refresh.
 
+## Deployment (Hostinger / Apache / LiteSpeed)
+
+Hostinger shared hosting runs Apache/LiteSpeed, so the SPA needs an `.htaccess`
+rewrite to serve `index.html` for client routes (e.g. `/careers`, `/track`,
+`/careers/apply`) when visited directly or refreshed.
+
+1. Build locally:
+   ```bash
+   npm install
+   cp .env.example .env   # set VITE_APPS_SCRIPT_URL and VITE_TURNSTILE_SITE_KEY
+   npm run build
+   ```
+2. Confirm `dist/.htaccess` exists (Vite copies `public/.htaccess` into `dist/`).
+3. Upload the **contents of `dist/`** (not the `dist` folder itself) into
+   `public_html/` on Hostinger.
+4. Make sure hidden files are included — `.htaccess` is dot-prefixed and some
+   FTP clients skip it by default. Enable "show hidden files" in your FTP client
+   or File Manager before uploading.
+5. In Hostinger, set the document root to `public_html/` and ensure the domain
+   points there (e.g. `www.fastpercel.com`).
+6. Clear Hostinger's cache (and any CDN / browser cache) after uploading so the
+   latest `index.html` is served.
+7. Add the same env vars (`VITE_APPS_SCRIPT_URL`, `VITE_TURNSTILE_SITE_KEY`)
+   — these are baked in at build time, so rebuild and re-upload after changing
+   them.
+
+The `.htaccess` in `public/` also:
+- Forces HTTPS.
+- Redirects non-www → `www.fastpercel.com` (canonical, matching `sitemap.xml`).
+- Enables gzip/brotli compression.
+- Sets 1-year cache headers for hashed assets under `/assets/`.
+- Sets `no-cache` on `index.html` so new deployments appear immediately.
+
 ## Security notes
 
 - Turnstile verification is enforced server-side in Apps Script.
