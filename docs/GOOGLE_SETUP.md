@@ -44,6 +44,10 @@ Never put these in the front end or in code.
 3. **Who has access:** Anyone.
 4. Deploy and **copy the Web app URL** (ends with `/exec`).
 
+> After pasting updated `Code.gs`, you must create a **new version**: **Deploy → Manage
+> deployments → Edit (pencil) → Version: New version → Deploy**. The `/exec` URL
+> stays the same.
+
 ## 7. Configure the front end
 Create a `.env` (see `.env.example`) with:
 

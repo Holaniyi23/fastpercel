@@ -9,6 +9,8 @@ import { contentStyles } from '@/styles/pages/content.styles';
 export default function ApplySuccessPage() {
   const [params] = useSearchParams();
   const ref = params.get('ref');
+  const arrangement = params.get('arrangement');
+  const pay = params.get('pay');
 
   return (
     <>
@@ -53,6 +55,24 @@ export default function ApplySuccessPage() {
                 {ref}
               </strong>
               <CopyButton value={ref ?? ''} label="Copy reference" />
+            </div>
+          )}
+
+          {(arrangement || pay) && (
+            <div
+              style={{
+                ...contentStyles.card,
+                alignItems: 'center',
+                textAlign: 'center',
+                marginBottom: '1.5rem',
+              }}
+            >
+              <span style={contentStyles.badge}>Role details</span>
+              <p style={{ margin: '0.5rem 0 0', color: '#3a465c' }}>
+                {arrangement ? arrangement.charAt(0).toUpperCase() + arrangement.slice(1) + ' arrangement' : ''}
+                {arrangement && pay ? ' · ' : ''}
+                {pay}
+              </p>
             </div>
           )}
 

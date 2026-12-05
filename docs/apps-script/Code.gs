@@ -29,12 +29,13 @@ var ALLOWED_RESUME_MIME = [
   'application/octet-stream',
 ];
 var DUPLICATE_WINDOW_DAYS = 30;
+var ALLOWED_WORK_ARRANGEMENTS = ['onsite', 'hybrid', 'remote'];
 
 var HEADERS = {
   Applications: [
     'Reference ID', 'Timestamp', 'Position', 'Position Slug', 'First Name',
     'Last Name', 'Email', 'Phone', 'City', 'State', 'Country',
-    'Work Authorization', 'Work Arrangement', 'Experience', 'Availability',
+    'Work Authorization', 'Work Arrangement', 'Pay Range Shown', 'Experience', 'Availability',
     'Referral Source', 'Role Question Answer', 'LinkedIn URL', 'Cover Letter',
     'Resume Link', 'Status',
   ],
@@ -97,6 +98,12 @@ function handleApplication(data, e) {
   if (data.consent !== true) {
     return json({ ok: false, error: 'Consent is required.' });
   }
+  if (
+    data.workArrangement &&
+    ALLOWED_WORK_ARRANGEMENTS.indexOf(String(data.workArrangement).toLowerCase()) === -1
+  ) {
+    return json({ ok: false, error: 'Invalid work arrangement.' });
+  }
   if (!verifyTurnstile(data.turnstileToken, e && e.parameter && e.parameter.remoteAddress)) {
     return json({ ok: false, error: 'Verification failed. Please try again.' });
   }
@@ -147,6 +154,7 @@ function handleApplication(data, e) {
       safe(data.country),
       safe(data.authorized),
       safe(data.workArrangement),
+      safe(data.payRangeShown),
       safe(data.experience),
       safe(data.availability),
       safe(data.source),
@@ -164,6 +172,8 @@ function handleApplication(data, e) {
         '\nApplicant: ' + clean(data.firstName) + ' ' + clean(data.lastName) +
         '\nEmail: ' + clean(data.email) + '\nPhone: ' + clean(data.phone) +
         '\nLocation: ' + clean(data.city) + ', ' + clean(data.state) +
+        '\nWork arrangement: ' + clean(data.workArrangement) +
+        '\nPay range shown: ' + clean(data.payRangeShown) +
         '\nExperience: ' + clean(data.experience) +
         '\n\nResume: ' + resumeLink +
         '\n\nCover letter:\n' + clean(data.coverLetter),
@@ -173,6 +183,8 @@ function handleApplication(data, e) {
       sendMail(clean(data.email), 'We received your application — ' + referenceId,
         'Hi ' + clean(data.firstName) + ',\n\nThanks for applying to FastPercel for the ' +
         positionTitle + ' role.\nYour reference is ' + referenceId +
+        '.\nWork arrangement: ' + clean(data.workArrangement) +
+        '\nPay range shown: ' + clean(data.payRangeShown) +
         '.\n\nOur recruiting team will review your application and contact you about next steps.\n\n' +
         'FastPercel never asks applicants for payment or sensitive personal information.',
         hrEmail || undefined);
@@ -323,6 +335,17 @@ function getSheet(name) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS[name]);
     sheet.setFrozenRows(1);
+  } else {
+    // Migrate existing sheets: append any missing headers without breaking data.
+    var expected = HEADERS[name];
+    var existing = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    var missing = expected.filter(function (h) {
+      return existing.indexOf(h) === -1;
+    });
+    if (missing.length > 0) {
+      var lastCol = sheet.getLastColumn() + 1;
+      sheet.getRange(1, lastCol, 1, missing.length).setValues([missing]);
+    }
   }
   return sheet;
 }

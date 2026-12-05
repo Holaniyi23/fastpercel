@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { Seo } from '@/components/common/Seo';
 import { PageHero } from '@/components/common/PageHero';
 import { Section } from '@/components/common/Section';
@@ -9,10 +10,37 @@ import { getPositionBySlug } from '@/constants/positions';
 import { SITE_CONFIG } from '@/constants/siteConfig';
 import { careersStyles } from '@/styles/pages/careers.styles';
 import { contentStyles } from '@/styles/pages/content.styles';
+import {
+  ARRANGEMENT_LABELS,
+  type WorkArrangement,
+} from '@/types/pay';
+import {
+  getAvailableArrangements,
+  getPayFor,
+  getOverallPayRange,
+  formatPayRange,
+} from '@/utils/pay';
 
 export default function PositionDetailPage() {
   const { slug = '' } = useParams();
+  const [params] = useSearchParams();
   const position = getPositionBySlug(slug);
+  const [selectedArrangement, setSelectedArrangement] = useState<WorkArrangement | ''>('');
+
+  const availableArrangements = useMemo(
+    () => (position ? getAvailableArrangements(position) : []),
+    [position],
+  );
+
+  useEffect(() => {
+    if (!position) return;
+    const fromUrl = (params.get('arrangement') as WorkArrangement | '') ?? '';
+    if (fromUrl && availableArrangements.includes(fromUrl as WorkArrangement)) {
+      setSelectedArrangement(fromUrl as WorkArrangement);
+    } else if (!selectedArrangement && availableArrangements.length > 0) {
+      setSelectedArrangement(availableArrangements[0]);
+    }
+  }, [position, params, availableArrangements, selectedArrangement]);
 
   if (!position) {
     return (
@@ -32,13 +60,26 @@ export default function PositionDetailPage() {
     );
   }
 
+  const selectedRange = selectedArrangement
+    ? getPayFor(position, selectedArrangement)
+    : null;
+  const overallRange = getOverallPayRange(position);
+  const showSingleLabel = availableArrangements.length === 1;
+
+  const jobLocationType =
+    availableArrangements.length === 1 &&
+    availableArrangements[0] === 'remote'
+      ? 'TELECOMMUTE'
+      : undefined;
+
   const jobPosting = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: position.title,
     description: `${position.summary} Responsibilities: ${position.responsibilities.join(' ')}`,
     datePosted: new Date().toISOString().slice(0, 10),
-    employmentType: 'FULL_TIME',
+    employmentType:
+      position.employmentType === 'Contract' ? 'CONTRACT' : 'FULL_TIME',
     hiringOrganization: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
@@ -52,7 +93,34 @@ export default function PositionDetailPage() {
         addressCountry: 'US',
       },
     },
+    ...(jobLocationType ? { jobLocationType } : {}),
+    ...(overallRange
+      ? {
+          baseSalary: {
+            '@type': 'MonetaryAmount',
+            currency: 'USD',
+            value: {
+              '@type': 'QuantitativeValue',
+              minValue: overallRange.min,
+              maxValue: overallRange.max,
+              unitText: position.payUnit === 'hour' ? 'HOUR' : 'YEAR',
+            },
+          },
+        }
+      : {}),
+    ...(jobLocationType === 'TELECOMMUTE'
+      ? {
+          applicantLocationRequirements: {
+            '@type': 'Country',
+            name: 'United States',
+          },
+        }
+      : {}),
   };
+
+  const applyUrl = selectedArrangement
+    ? `/careers/apply?role=${position.slug}&arrangement=${selectedArrangement}`
+    : `/careers/apply?role=${position.slug}`;
 
   return (
     <>
@@ -94,6 +162,74 @@ export default function PositionDetailPage() {
               ))}
             </ul>
 
+            <h2 style={contentStyles.proseH2}>Pay &amp; Work Arrangement</h2>
+            {showSingleLabel && availableArrangements.length === 1 ? (
+              <div style={contentStyles.notice}>
+                <strong>{ARRANGEMENT_LABELS[availableArrangements[0]]}</strong>{' '}
+                — This role is available {availableArrangements[0]} only.
+              </div>
+            ) : (
+              <div>
+                <p style={contentStyles.proseP}>
+                  Select your preferred work arrangement to see the pay range.
+                </p>
+                <div
+                  role="radiogroup"
+                  aria-label="Work arrangement"
+                  style={{
+                    display: 'flex',
+                    gap: '0.5rem',
+                    marginBottom: '1rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  {availableArrangements.map((a) => {
+                    const isSelected = selectedArrangement === a;
+                    return (
+                      <button
+                        key={a}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        aria-label={ARRANGEMENT_LABELS[a]}
+                        onClick={() => setSelectedArrangement(a)}
+                        style={{
+                          padding: '0.5rem 1rem',
+                          borderRadius: '999px',
+                          border: `1.5px solid ${
+                            isSelected ? '#0a1f44' : '#dde4ee'
+                          }`,
+                          background: isSelected ? '#0a1f44' : '#fff',
+                          color: isSelected ? '#fff' : '#3a465c',
+                          fontWeight: 700,
+                          fontSize: '0.9375rem',
+                          cursor: 'pointer',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        {ARRANGEMENT_LABELS[a]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            <div
+              style={{ marginTop: '1rem', padding: '1rem', background: '#f6f8fb', borderRadius: '0.625rem' }}
+              aria-live="polite"
+            >
+              <p style={{ margin: 0, fontSize: '0.9375rem', color: '#3a465c', fontWeight: 700 }}>
+                {selectedRange
+                  ? formatPayRange(selectedRange, position.payUnit)
+                  : 'No pay range published for this arrangement.'}
+              </p>
+              <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem', color: '#6b7891' }}>
+                Pay shown is the expected range for this arrangement. Final offer
+                depends on experience, skills, certifications and location.
+                {/* [Legal to review] — confirm wording before publishing. */}
+              </p>
+            </div>
+
             <h2 style={contentStyles.proseH2}>Benefits</h2>
             <ul style={contentStyles.list}>
               <li style={contentStyles.proseP}>
@@ -114,9 +250,6 @@ export default function PositionDetailPage() {
                 where your contribution is seen and valued.
               </li>
             </ul>
-            <div style={contentStyles.notice}>
-              Pay rate is not listed. Confirm compensation before publishing.
-            </div>
 
             <div style={{ display: 'grid', gap: '1rem', marginTop: '2rem' }}>
               <EeoNotice />
@@ -128,7 +261,7 @@ export default function PositionDetailPage() {
             <p style={{ color: '#6b7891', fontSize: '0.9375rem' }}>
               Submit your application in a few guided steps.
             </p>
-            <Button to={`/careers/apply?role=${position.slug}`} variant="primary" block>
+            <Button to={applyUrl} variant="primary" block>
               Apply Now
             </Button>
             <Link to="/careers" style={{ fontSize: '0.9375rem' }}>

@@ -54,6 +54,7 @@ export interface ApplicationPayload {
   country: string;
   authorized: string;
   workArrangement: string;
+  payRangeShown: string;
   experience: string;
   availability: string;
   source: string;

@@ -156,6 +156,23 @@ The `.htaccess` in `public/` also:
 - Legal review of Terms, Privacy, Shipping Policy and EEO statement.
 - Confirm employment type, location and pay for every career listing.
 
+## Updating pay ranges
+
+All pay data lives in **`src/constants/positions.ts`** (`payUnit`, `pay`,
+`paySource` per position). To change ranges:
+
+1. Edit the `pay` map for the affected position(s).
+2. Set `paySource` to `'market'` or `'estimate'` accordingly.
+3. Rebuild (`npm run build`) and redeploy.
+
+Pay display can be switched off globally with `SITE_CONFIG.showPay` in
+**`src/constants/siteConfig.ts`** — set it to `false` to hide all pay ranges
+without removing the data.
+
+The ranges are benchmarks (BLS May 2025 medians and similar sources) and must
+be reviewed by HR and legal before publishing. Several US states require pay
+ranges in job postings — always show ranges, never exact salary promises.
+
 ## Assumptions
 
 - Copy authored from the prompt (no content doc supplied).

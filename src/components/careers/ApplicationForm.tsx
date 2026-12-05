@@ -25,6 +25,12 @@ import {
 import { US_STATES } from '@/constants/usStates';
 import { COVER_LETTER_LIMIT, isValidEmail, isValidPhone, isValidResumeFile, isValidUrl } from '@/utils/validation';
 import {
+  formatPayRange,
+  getAvailableArrangements,
+  getPayFor,
+} from '@/utils/pay';
+import { type WorkArrangement } from '@/types/pay';
+import {
   submitApplication,
   buildResumePayload,
   FormServiceError,
@@ -45,7 +51,6 @@ const AVAILABILITY_OPTIONS = ['Immediately', '2 weeks', '1 month', 'More than 1 
 const SOURCE_OPTIONS = ['Job board', 'Company website', 'Referral', 'Social media', 'Other'].map(
   (v) => ({ value: v, label: v }),
 );
-const WORK_OPTIONS = ['Hybrid', 'On-site', 'Online'].map((v) => ({ value: v, label: v }));
 
 interface FormState {
   positionSlug: string;
@@ -122,11 +127,34 @@ export function ApplicationForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const position = useMemo(() => getPositionBySlug(form.positionSlug), [form.positionSlug]);
+
+  const availableArrangements: WorkArrangement[] = useMemo(
+    () => (position ? getAvailableArrangements(position) : []),
+    [position],
+  );
+
+  const arrangementOptions = useMemo(
+    () =>
+      availableArrangements.map((a) => ({ value: a, label: a.charAt(0).toUpperCase() + a.slice(1) })),
+    [availableArrangements],
+  );
+
+  const selectedPayRange = useMemo(
+    () =>
+      position && form.workArrangement && availableArrangements.includes(form.workArrangement as WorkArrangement)
+        ? getPayFor(position, form.workArrangement as WorkArrangement)
+        : null,
+    [position, form.workArrangement, availableArrangements],
+  );
+
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((f) => {
       const next = { ...f, [key]: value };
       // Reset role-specific question when the role changes.
       if (key === 'positionSlug') next.roleQuestion = '';
+      // Reset arrangement when the position changes.
+      if (key === 'positionSlug') next.workArrangement = '';
       return next;
     });
     setErrors((e) => ({ ...e, [key]: '' }));
@@ -150,6 +178,17 @@ export function ApplicationForm() {
       if (!form.city.trim()) next.city = 'Enter your city.';
       if (!form.state) next.state = 'Select your state.';
       if (!form.authorized) next.authorized = 'Select yes or no.';
+      // Work arrangement is required and must be one the role offers.
+      if (!form.workArrangement) {
+        next.workArrangement = 'Select a work arrangement.';
+      } else if (
+        position &&
+        !getAvailableArrangements(position).includes(
+          form.workArrangement as WorkArrangement,
+        )
+      ) {
+        next.workArrangement = 'That arrangement is not offered for this role.';
+      }
     }
     if (index === 2) {
       if (!form.experience) next.experience = 'Select your experience.';
@@ -213,7 +252,7 @@ export function ApplicationForm() {
         turnstileToken: token,
         website: form.website,
         positionSlug: form.positionSlug,
-        positionTitle: getPositionBySlug(form.positionSlug)?.title ?? form.positionSlug,
+        positionTitle: position?.title ?? form.positionSlug,
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim(),
         email: form.email.trim(),
@@ -223,6 +262,7 @@ export function ApplicationForm() {
         country: form.country.trim(),
         authorized: form.authorized,
         workArrangement: form.workArrangement,
+        payRangeShown: selectedPayRange ? formatPayRange(selectedPayRange, position?.payUnit ?? 'hour') : '',
         experience: form.experience,
         availability: form.availability,
         source: form.source,
@@ -236,7 +276,7 @@ export function ApplicationForm() {
       const res = await submitApplication(payload);
       clearDraft();
       toast('Application submitted', 'success');
-      navigate(`/careers/apply/success?ref=${res.referenceId}`, { replace: true });
+      navigate(`/careers/apply/success?ref=${res.referenceId}&arrangement=${encodeURIComponent(form.workArrangement)}&pay=${encodeURIComponent(selectedPayRange ? formatPayRange(selectedPayRange, position?.payUnit ?? 'hour') : '')}`, { replace: true });
     } catch (err) {
       const message = err instanceof FormServiceError ? err.message : 'Something went wrong.';
       setServerError(message);
@@ -387,12 +427,20 @@ export function ApplicationForm() {
             <SelectField
               label="Work arrangement preference"
               name="workArrangement"
-              placeholder="Optional"
-              options={WORK_OPTIONS}
+              required
+              placeholder="Select arrangement"
+              options={arrangementOptions}
               value={form.workArrangement}
+              error={errors.workArrangement}
               onChange={(e) => update('workArrangement', e.target.value)}
             />
           </div>
+          {position && selectedPayRange && (
+            <p style={{ ...formStyles.hint, marginTop: '0.25rem' }}>
+              Pay range for {position.title} ({form.workArrangement.charAt(0).toUpperCase() + form.workArrangement.slice(1)}):{' '}
+              {formatPayRange(selectedPayRange, position.payUnit)}
+            </p>
+          )}
         </>
       )}
 
@@ -501,8 +549,20 @@ export function ApplicationForm() {
             <h3 style={{ color: '#0a1f44', marginBottom: '0.75rem' }}>Review your application</h3>
             <div style={careersStyles.reviewRow}>
               <span style={careersStyles.reviewLabel}>Position</span>
-              <span>{getPositionBySlug(form.positionSlug)?.title ?? '—'}</span>
+              <span>{position?.title ?? '—'}</span>
             </div>
+            <div style={careersStyles.reviewRow}>
+              <span style={careersStyles.reviewLabel}>Work arrangement</span>
+              <span>
+                {form.workArrangement.charAt(0).toUpperCase() + form.workArrangement.slice(1)}
+              </span>
+            </div>
+            {selectedPayRange && position && (
+              <div style={careersStyles.reviewRow}>
+                <span style={careersStyles.reviewLabel}>Pay range</span>
+                <span>{formatPayRange(selectedPayRange, position.payUnit)}</span>
+              </div>
+            )}
             <div style={careersStyles.reviewRow}>
               <span style={careersStyles.reviewLabel}>Name</span>
               <span>

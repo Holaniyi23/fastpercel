@@ -69,6 +69,8 @@ export const SITE_CONFIG = {
   legal: {
     year: new Date().getFullYear(),
   },
+
+  showPay: true,
 } as const;
 
 export type SiteConfig = typeof SITE_CONFIG;

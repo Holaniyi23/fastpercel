@@ -4,7 +4,12 @@
  * `responsibilities` are the three duties supplied verbatim. `summary` is a one
  * sentence overview written from those duties. `requirements` are the typical
  * requirements for each role. `employmentType` and `location` apply to all roles.
+ * Pay data (`payUnit`, `pay`, `paySource`) are benchmarks (BLS May 2025 medians
+ * and similar sources) and must be reviewed by HR and legal before publishing.
+ * Never show an exact salary promise — always a range.
  */
+
+import type { PositionPay } from '@/types/pay';
 
 export type RoleCategory =
   | 'general'
@@ -22,7 +27,7 @@ export type Department =
   | 'People and Talent'
   | 'Data and Specialist';
 
-export interface Position {
+export interface Position extends PositionPay {
   id: number;
   slug: string;
   title: string;
@@ -37,6 +42,7 @@ export interface Position {
 }
 
 const FULL_TIME = 'Full-time · Hourly pay';
+const CONTRACT = 'Contract';
 const LOCATION = 'Hybrid, On-site, or Online';
 
 export const POSITIONS: Position[] = [
@@ -62,6 +68,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['finance', 'accounting', 'payables', 'receivables', 'payroll'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 23.00, max: 28.00 },
+      hybrid: { min: 22.50, max: 27.25 },
+      remote: { min: 22.00, max: 26.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 2,
@@ -85,6 +98,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['finance', 'bookkeeping', 'transactions', 'payroll'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 23.00, max: 28.00 },
+      hybrid: { min: 22.50, max: 27.25 },
+      remote: { min: 22.00, max: 26.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 3,
@@ -108,6 +128,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['accounting', 'budgeting', 'forecasting', 'analysis'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 23.00, max: 28.00 },
+      hybrid: { min: 22.50, max: 27.25 },
+      remote: { min: 22.00, max: 26.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 4,
@@ -131,6 +158,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['payroll', 'benefits', 'tax', 'compliance'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 26.50, max: 32.25 },
+      hybrid: { min: 26.00, max: 31.25 },
+      remote: { min: 25.25, max: 30.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 5,
@@ -154,6 +188,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['administrative', 'scheduling', 'travel', 'correspondence'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 22.00, max: 26.75 },
+      hybrid: { min: 21.50, max: 26.00 },
+      remote: { min: 21.00, max: 25.00 },
+    },
+    paySource: 'market',
   },
   {
     id: 6,
@@ -177,6 +218,11 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['front desk', 'reception', 'customer service', 'appointments'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 17.25, max: 21.00 },
+    },
+    paySource: 'market',
   },
   {
     id: 7,
@@ -200,13 +246,20 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['typing', 'documents', 'files', 'administrative'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 21.00, max: 25.25 },
+      hybrid: { min: 20.50, max: 24.75 },
+      remote: { min: 19.75, max: 23.75 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 8,
     slug: 'virtual-assistant',
     title: 'Virtual Assistant',
     department: 'Administration and Support',
-    employmentType: FULL_TIME,
+    employmentType: CONTRACT,
     location: LOCATION,
     summary:
       'Deliver remote administrative support across schedules, email, research, data entry, and social media.',
@@ -223,6 +276,11 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['virtual assistant', 'remote', 'scheduling', 'data entry'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      remote: { min: 19.00, max: 25.00 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 9,
@@ -246,6 +304,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['data entry', 'databases', 'accuracy', 'quality'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 19.00, max: 22.75 },
+      hybrid: { min: 18.50, max: 22.25 },
+      remote: { min: 18.00, max: 21.50 },
+    },
+    paySource: 'market',
   },
   {
     id: 10,
@@ -269,6 +334,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['transcription', 'audio', 'video', 'accuracy'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 18.50, max: 22.50 },
+      hybrid: { min: 18.00, max: 21.75 },
+      remote: { min: 17.50, max: 21.00 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 11,
@@ -292,6 +364,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['sales', 'leads', 'revenue', 'relationships'],
     roleCategory: 'general',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 68000, max: 83000 },
+      hybrid: { min: 67000, max: 81000 },
+      remote: { min: 65000, max: 78000 },
+    },
+    paySource: 'market',
   },
   {
     id: 12,
@@ -315,6 +394,11 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['sales', 'customer', 'targets', 'retail'],
     roleCategory: 'general',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 16.25, max: 19.50 },
+    },
+    paySource: 'market',
   },
   {
     id: 13,
@@ -338,6 +422,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['customer service', 'support', 'inquiries', 'upsell'],
     roleCategory: 'call-agent',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 20.50, max: 24.75 },
+      hybrid: { min: 20.00, max: 24.00 },
+      remote: { min: 19.50, max: 23.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 14,
@@ -361,6 +452,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['call center', 'inbound', 'support', 'headset'],
     roleCategory: 'call-agent',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 20.50, max: 24.75 },
+      hybrid: { min: 20.00, max: 24.00 },
+      remote: { min: 19.50, max: 23.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 15,
@@ -384,6 +482,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['content', 'marketing', 'blog', 'seo', 'email'],
     roleCategory: 'writer',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 66500, max: 80500 },
+      hybrid: { min: 65000, max: 78500 },
+      remote: { min: 63000, max: 75500 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 16,
@@ -407,13 +512,20 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['social media', 'content', 'strategy', 'community'],
     roleCategory: 'writer',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 59000, max: 71000 },
+      hybrid: { min: 58000, max: 69000 },
+      remote: { min: 56000, max: 67000 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 17,
     slug: 'freelance-writer',
     title: 'Freelance Writer',
     department: 'Marketing and Content',
-    employmentType: FULL_TIME,
+    employmentType: CONTRACT,
     location: LOCATION,
     summary:
       'Write engaging, well-researched content for clients across industries and deliver on deadline.',
@@ -430,6 +542,11 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['writer', 'freelance', 'research', 'content'],
     roleCategory: 'writer',
+    payUnit: 'hour',
+    pay: {
+      remote: { min: 33.50, max: 40.00 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 18,
@@ -453,6 +570,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['copywriting', 'ads', 'slogans', 'creative'],
     roleCategory: 'writer',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 65000, max: 78000 },
+      hybrid: { min: 63000, max: 76000 },
+      remote: { min: 61000, max: 73000 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 19,
@@ -476,6 +600,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['project management', 'planning', 'budgets', 'leadership'],
     roleCategory: 'general',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 97000, max: 118000 },
+      hybrid: { min: 95000, max: 115000 },
+      remote: { min: 92000, max: 111000 },
+    },
+    paySource: 'market',
   },
   {
     id: 20,
@@ -499,6 +630,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['operations', 'efficiency', 'strategy', 'management'],
     roleCategory: 'general',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 100000, max: 122000 },
+      hybrid: { min: 98000, max: 118000 },
+      remote: { min: 95000, max: 114000 },
+    },
+    paySource: 'market',
   },
   {
     id: 21,
@@ -522,6 +660,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['dispatch', 'logistics', 'routes', 'scheduling', 'tms'],
     roleCategory: 'dispatcher',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 23.00, max: 27.75 },
+      hybrid: { min: 22.50, max: 27.00 },
+      remote: { min: 21.75, max: 26.25 },
+    },
+    paySource: 'market',
   },
   {
     id: 22,
@@ -545,6 +690,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['recruiting', 'talent', 'sourcing', 'interviews'],
     roleCategory: 'general',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 72000, max: 87000 },
+      hybrid: { min: 71000, max: 85000 },
+      remote: { min: 68000, max: 82000 },
+    },
+    paySource: 'market',
   },
   {
     id: 23,
@@ -568,6 +720,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['data analyst', 'dashboards', 'visualization', 'insights'],
     roleCategory: 'general',
+    payUnit: 'year',
+    pay: {
+      onsite: { min: 73000, max: 88000 },
+      hybrid: { min: 72000, max: 86000 },
+      remote: { min: 69000, max: 83000 },
+    },
+    paySource: 'estimate',
   },
   {
     id: 24,
@@ -591,6 +750,13 @@ export const POSITIONS: Position[] = [
     ],
     keywords: ['medical coding', 'cpc', 'ccs', 'compliance', 'healthcare'],
     roleCategory: 'medical-coder',
+    payUnit: 'hour',
+    pay: {
+      onsite: { min: 23.25, max: 28.25 },
+      hybrid: { min: 22.75, max: 27.50 },
+      remote: { min: 22.00, max: 26.50 },
+    },
+    paySource: 'market',
   },
 ];
 
